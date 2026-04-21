@@ -1,26 +1,131 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --color-violet-400: #a78bfa;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7c3aed;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-600: #0891b2;
+  --color-purple-400: #c084fc;
+  --color-purple-600: #9333ea;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-zinc-300: #d4d4d8;
+  --color-zinc-400: #a1a1aa;
+  --color-zinc-500: #71717a;
+  --color-zinc-600: #52525b;
+  --color-zinc-800: #27272a;
+  --color-zinc-900: #18181b;
+  --color-zinc-950: #09090b;
+}
+
+/* ========== THEME VARIABLES ========== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #f8f9fa;
+  --bg-secondary: #ffffff;
+  --bg-card: rgba(0, 0, 0, 0.03);
+  --bg-card-hover: rgba(0, 0, 0, 0.06);
+  --bg-nav: rgba(248, 249, 250, 0.8);
+  --bg-mobile-menu: rgba(248, 249, 250, 0.95);
+  --text-primary: #18181b;
+  --text-secondary: #3f3f46;
+  --text-muted: #71717a;
+  --text-faint: #a1a1aa;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --border-hover: rgba(139, 92, 246, 0.3);
+  --glow-color: rgba(139, 92, 246, 0.06);
+  --orb-violet: rgba(124, 58, 237, 0.08);
+  --orb-cyan: rgba(8, 145, 178, 0.06);
+  --orb-center: rgba(139, 92, 246, 0.04);
+  --grid-line: rgba(0, 0, 0, 0.04);
+  --badge-bg: rgba(0, 0, 0, 0.04);
+  --badge-border: rgba(0, 0, 0, 0.08);
+  --badge-text: #52525b;
+  --input-bg: rgba(0, 0, 0, 0.03);
+  --scrollbar-track: #f8f9fa;
+  --scrollbar-thumb: #d4d4d8;
+  --scrollbar-hover: #a1a1aa;
+  --selection-bg: rgba(139, 92, 246, 0.2);
+  --cursor-color: #8b5cf6;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+.dark {
+  --bg-primary: #09090b;
+  --bg-secondary: #18181b;
+  --bg-card: rgba(255, 255, 255, 0.05);
+  --bg-card-hover: rgba(255, 255, 255, 0.1);
+  --bg-nav: rgba(9, 9, 11, 0.8);
+  --bg-mobile-menu: rgba(9, 9, 11, 0.95);
+  --text-primary: #ffffff;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-faint: #71717a;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-hover: rgba(139, 92, 246, 0.3);
+  --glow-color: rgba(139, 92, 246, 0.1);
+  --orb-violet: rgba(124, 58, 237, 0.2);
+  --orb-cyan: rgba(8, 145, 178, 0.15);
+  --orb-center: rgba(139, 92, 246, 0.1);
+  --grid-line: rgba(255, 255, 255, 0.03);
+  --badge-bg: rgba(255, 255, 255, 0.05);
+  --badge-border: rgba(255, 255, 255, 0.1);
+  --badge-text: #d4d4d8;
+  --input-bg: rgba(255, 255, 255, 0.05);
+  --scrollbar-track: #09090b;
+  --scrollbar-thumb: #27272a;
+  --scrollbar-hover: #52525b;
+  --selection-bg: rgba(139, 92, 246, 0.3);
+  --cursor-color: #a78bfa;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ========== BASE STYLES ========== */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-muted);
+  overflow-x: hidden;
+  cursor: none;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+a, button, input, textarea, select {
+  cursor: none;
+}
+
+/* ========== CUSTOM SCROLLBAR ========== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+/* ========== SELECTION ========== */
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--text-primary);
+}
+
+/* ========== HEADING FONT ========== */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
 }
